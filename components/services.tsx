@@ -13,7 +13,7 @@ function Registration() {
   );
   return (
     <>
-      <rect x="6" y="6" width="220" height="259" fill="rgba(255,255,255,0.45)" stroke={INK} strokeOpacity="0.12" />
+      <rect x="6" y="6" width="220" height="259" fill="#0a0a0a" stroke={INK} strokeOpacity="0.12" />
       {[cross(6, 6), cross(226, 6), cross(6, 265), cross(226, 265)]}
     </>
   );

@@ -17,22 +17,12 @@ export function Hero() {
           </div>
 
           <div className="hero-figure">
+            {/* Cutout with the studio-backdrop rim removed and a low-key grade for the dark canvas. */}
             <Image
-              className="hero-photo hero-photo-light"
-              src="/portrait.png"
-              alt="Kerlos G., arms crossed, in a black shirt"
-              fill
-              priority
-              sizes="(max-width: 639px) 92vw, (max-width: 1099px) 70vw, 520px"
-              style={{ objectFit: "contain", objectPosition: "bottom center" }}
-            />
-            {/* Rim-cleaned, darker grade for dark canvases. Lazy, so a hidden copy is never fetched. */}
-            <Image
-              className="hero-photo hero-photo-dark"
               src="/portrait-dark.png"
               alt="Kerlos G., arms crossed, in a black shirt"
               fill
-              loading="lazy"
+              priority
               sizes="(max-width: 639px) 92vw, (max-width: 1099px) 70vw, 600px"
               style={{ objectFit: "contain", objectPosition: "bottom center" }}
             />
