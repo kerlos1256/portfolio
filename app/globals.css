@@ -505,6 +505,10 @@ main {
   animation: hero-figure 1.2s var(--ease-out) 0.2s backwards;
 }
 
+.hero-photo-dark {
+  display: none;
+}
+
 /* Crosses the shirt between the collar and the folded arms, inverting over it. */
 .hero-role {
   position: absolute;

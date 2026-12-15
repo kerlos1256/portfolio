@@ -226,6 +226,24 @@ html[data-theme="console"] {
   right: var(--gutter);
   transform: none;
   height: 86%;
+  /* The source crops both arms flat at the frame edge: fade the sides and the
+     waist into the canvas so the figure has no hard outline on black. */
+  -webkit-mask-image:
+    linear-gradient(to bottom, #000 55%, transparent 97%),
+    linear-gradient(to right, transparent 0, #000 13%, #000 87%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to bottom, #000 55%, transparent 97%),
+    linear-gradient(to right, transparent 0, #000 13%, #000 87%, transparent 100%);
+  mask-composite: intersect;
+}
+
+[data-theme="console"] .hero-photo-light {
+  display: none;
+}
+
+[data-theme="console"] .hero-photo-dark {
+  display: block;
 }
 
 [data-theme="console"] .hero-captions {
