@@ -1,45 +1,31 @@
+import { getProjects } from "@/lib/projects";
 import { Nav } from "@/components/nav";
 import { Hero } from "@/components/hero";
-import { WhatISolve } from "@/components/what-i-solve";
-import { TechStack } from "@/components/tech-stack";
-import { Portfolio } from "@/components/portfolio";
-import { ClientVoices } from "@/components/client-voices";
-import { ClientReviews } from "@/components/client-reviews";
-import { ContactBand } from "@/components/contact-band";
-import { Footer } from "@/components/footer";
-import { SectionNav } from "@/components/section-nav";
+import { About } from "@/components/about";
+import { Work } from "@/components/work";
+import { Services } from "@/components/services";
+import { Reviews } from "@/components/reviews";
+import { Faq } from "@/components/faq";
+import { Closing } from "@/components/closing";
 
-export default function Page() {
+export default async function Page() {
+  const projects = await getProjects();
+
   return (
-    <div className="relative">
-      <div className="grid-bg" />
-      <div className="glow-orb" />
-
-      <Nav />
-
-      <div className="container">
-        <Hero />
-
-        <div className="divider" />
-        <WhatISolve />
-
-        <div className="divider" />
-        <TechStack />
-
-        <div className="divider" />
-        <Portfolio />
-
-        <div className="divider" />
-        <ClientVoices />
-
-        <div className="divider" />
-        <ClientReviews />
-
-        <ContactBand />
+    <>
+      <div className="guides" aria-hidden="true">
+        <div className="wrap" />
       </div>
-
-      <Footer />
-      <SectionNav />
-    </div>
+      <Nav />
+      <main>
+        <Hero />
+        <About />
+        <Work projects={projects} />
+        <Services />
+        <Reviews />
+        <Faq />
+      </main>
+      <Closing />
+    </>
   );
 }
