@@ -7,7 +7,6 @@ import { ClientVoices } from "@/components/client-voices";
 import { ClientReviews } from "@/components/client-reviews";
 import { ContactBand } from "@/components/contact-band";
 import { Footer } from "@/components/footer";
-import { FloatChat } from "@/components/float-chat";
 import { SectionNav } from "@/components/section-nav";
 
 export default function Page() {
@@ -40,7 +39,6 @@ export default function Page() {
       </div>
 
       <Footer />
-      <FloatChat />
       <SectionNav />
     </div>
   );

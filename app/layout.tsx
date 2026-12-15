@@ -1,6 +1,13 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Plus_Jakarta_Sans, DM_Sans } from "next/font/google";
 import "./globals.css";
+
+// Chat widget served by the chatbot-builder app (getwren-one.vercel.app).
+// Bot ID from its dashboard; the widget stays off while this is empty.
+const CHAT_WIDGET_BOT_ID = "cmxo82odm000008jzzaehyoc8";
+const CHAT_WIDGET_ORIGIN = "https://getwren-one.vercel.app";
+const CHAT_WIDGET_COLOR = "#6B7C5C";
 
 const syne = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -30,7 +37,17 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${syne.variable} ${dmSans.variable}`}>
-      <body>{children}</body>
+      <body>
+        {children}
+        {CHAT_WIDGET_BOT_ID && (
+          <Script
+            src={`${CHAT_WIDGET_ORIGIN}/widget/loader.js`}
+            data-bot-id={CHAT_WIDGET_BOT_ID}
+            data-color={CHAT_WIDGET_COLOR}
+            strategy="lazyOnload"
+          />
+        )}
+      </body>
     </html>
   );
 }
