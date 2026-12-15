@@ -44,6 +44,11 @@ export default function RootLayout({
             src={`${CHAT_WIDGET_ORIGIN}/widget/loader.js`}
             data-bot-id={CHAT_WIDGET_BOT_ID}
             data-color={CHAT_WIDGET_COLOR}
+            data-title="Ask AI"
+            data-subtitle="about Kerlos"
+            data-placeholder="Ask AI about Kerlos…"
+            data-welcome="Ask me anything about Kerlos — his skills, experience, availability, or rates."
+            data-teaser="Curious about Kerlos? Ask his AI."
             strategy="lazyOnload"
           />
         )}
