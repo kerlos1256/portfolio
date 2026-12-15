@@ -3,7 +3,7 @@ import { Reveal } from "./reveal";
 import { SectionHead } from "./section-head";
 
 const INK = "currentColor";
-const SIGNAL = "var(--signal)";
+const SIGNAL = "var(--dot)";
 
 function Registration() {
   const cross = (x: number, y: number) => (

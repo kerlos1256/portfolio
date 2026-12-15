@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" width="240" height="160">
+  <defs>
+    <g id="bloom">
+      <g fill="#ffe14d" stroke="#e0b400" stroke-width="0.8">
+        <ellipse cx="0" cy="-10" rx="6.5" ry="10"/>
+        <ellipse cx="0" cy="-10" rx="6.5" ry="10" transform="rotate(72)"/>
+        <ellipse cx="0" cy="-10" rx="6.5" ry="10" transform="rotate(144)"/>
+        <ellipse cx="0" cy="-10" rx="6.5" ry="10" transform="rotate(216)"/>
+        <ellipse cx="0" cy="-10" rx="6.5" ry="10" transform="rotate(288)"/>
+      </g>
+      <circle r="4.6" fill="#f0a500"/>
+    </g>
+    <ellipse id="leaf" cx="0" cy="0" rx="5" ry="13" fill="#5a9a45"/>
+  </defs>
+
+  <!-- grass -->
+  <g stroke="#4c8a3e" stroke-width="1.4" stroke-linecap="round" fill="none">
+    <path d="M6 160q2-18-3-30M14 160q-1-14 5-24M70 160q3-20-2-34M78 160q-2-12 4-20M150 160q2-16-4-28M160 160q-1-12 6-22M226 160q3-18-2-30M234 160q-2-10 4-18"/>
+  </g>
+
+  <!-- tall stem -->
+  <path d="M40 160C38 128 50 98 52 58" stroke="#3f7d3a" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <use href="#leaf" transform="translate(36 116) rotate(-38)"/>
+  <use href="#leaf" transform="translate(56 92) rotate(34)"/>
+  <use href="#bloom" transform="translate(52 52)"/>
+
+  <!-- short stem -->
+  <path d="M120 160C121 140 116 118 122 98" stroke="#3f7d3a" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <use href="#leaf" transform="translate(112 132) rotate(-30) scale(0.85)"/>
+  <use href="#bloom" transform="translate(122 92) scale(0.8)"/>
+
+  <!-- leaning stem -->
+  <path d="M196 160C198 126 214 84 210 40" stroke="#3f7d3a" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <use href="#leaf" transform="translate(204 126) rotate(28)"/>
+  <use href="#leaf" transform="translate(203 86) rotate(-36) scale(0.9)"/>
+  <use href="#bloom" transform="translate(210 34) scale(1.1)"/>
+</svg>

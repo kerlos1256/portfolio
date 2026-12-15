@@ -15,6 +15,8 @@
   --guide: rgba(60, 58, 62, 0.07);
   /* Signal: status dots and the closing glow only. Never text, never fills. */
   --signal: #ff9f0a;
+  /* Status dots (available, lead metric, active link, diagram markers). */
+  --dot: var(--signal);
 
   --gutter: 24px;
   --nav-h: 60px;
@@ -228,7 +230,7 @@ main {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--signal);
+  background: var(--dot);
   flex-shrink: 0;
   transition: transform 0.45s var(--ease-plate);
 }
@@ -285,7 +287,7 @@ main {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--signal);
+  background: var(--dot);
 }
 
 .tags {
@@ -430,7 +432,7 @@ main {
 
 .nav-link[aria-current="true"] .nav-link-mark {
   border-radius: 50%;
-  background: var(--signal);
+  background: var(--dot);
   transform: scale(0.85);
 }
 
@@ -552,19 +554,19 @@ main {
   height: 7px;
   margin-right: 8px;
   border-radius: 50%;
-  background: var(--signal);
+  background: var(--dot);
   vertical-align: 1px;
-  box-shadow: 0 0 0 0 rgba(255, 159, 10, 0.6);
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--dot) 60%, transparent);
   animation: live-pulse 2.4s ease-out infinite;
 }
 
 @keyframes live-pulse {
   0% {
-    box-shadow: 0 0 0 0 rgba(255, 159, 10, 0.55);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--dot) 55%, transparent);
   }
   70%,
   100% {
-    box-shadow: 0 0 0 8px rgba(255, 159, 10, 0);
+    box-shadow: 0 0 0 8px color-mix(in srgb, var(--dot) 0%, transparent);
   }
 }
 

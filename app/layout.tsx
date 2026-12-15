@@ -1,7 +1,17 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
-import { Anton, Inter_Tight, IBM_Plex_Mono } from "next/font/google";
+import {
+  Anton,
+  Inter_Tight,
+  IBM_Plex_Mono,
+  Space_Grotesk,
+  JetBrains_Mono,
+  Inter,
+  Instrument_Serif,
+} from "next/font/google";
+import { ThemeSwitcher } from "@/components/theme-switcher";
 import "./globals.css";
+import "./themes.css";
 
 // Chat widget served by the chatbot-builder app (getwren-one.vercel.app).
 // Bot ID from its dashboard; the widget stays off while this is empty.
@@ -30,6 +40,42 @@ const plexMono = IBM_Plex_Mono({
   display: "swap",
 });
 
+// Direction previews (app/themes.css). Not preloaded: only fetched when a theme uses them.
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
+  variable: "--font-space-grotesk",
+  display: "swap",
+  preload: false,
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-jetbrains",
+  display: "swap",
+  preload: false,
+});
+
+const inter = Inter({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-inter",
+  display: "swap",
+  preload: false,
+});
+
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-instrument-serif",
+  display: "swap",
+  preload: false,
+});
+
+// Applies a previewed direction before first paint: ?theme= wins, then the last pick.
+const THEME_BOOT = `(function(){var d=document.documentElement;d.classList.add("js");try{var q=new URLSearchParams(location.search).get("theme");if(q)localStorage.setItem("theme",q);var t=q||localStorage.getItem("theme");if(t&&t!=="afterglow")d.dataset.theme=t}catch(e){}})()`;
+
 export const metadata: Metadata = {
   title: "Kerlos G. — Senior Full-Stack Engineer · Next.js · SaaS · AI",
   description:
@@ -48,15 +94,16 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${anton.variable} ${interTight.variable} ${plexMono.variable}`}
+      className={`${anton.variable} ${interTight.variable} ${plexMono.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} ${inter.variable} ${instrumentSerif.variable}`}
       suppressHydrationWarning
     >
       <head>
-        {/* Lets CSS hide scroll-reveal content only when JavaScript is running. */}
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        {/* Marks JavaScript as running (for scroll reveals) and applies a previewed theme. */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_BOOT }} />
       </head>
       <body>
         {children}
+        <ThemeSwitcher />
         {CHAT_WIDGET_BOT_ID && (
           <Script
             src={`${CHAT_WIDGET_ORIGIN}/widget/loader.js`}
