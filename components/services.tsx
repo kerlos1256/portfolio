@@ -147,6 +147,98 @@ const SERVICES: { title: string; text: string; tags: string[]; art: ReactNode }[
   },
 ];
 
+// Fixed-price listings on Upwork's Project Catalog. Prices are each listing's starting tier.
+const PACKAGES: {
+  kicker: string;
+  title: string;
+  text: string;
+  price: string;
+  unit?: string;
+  term: string;
+  url: string;
+}[] = [
+  {
+    kicker: "Security review",
+    title: "Security review for your AI-built app",
+    text: "For apps built with Lovable, Bolt, Cursor or Supabase. Find out what's exposed before your users do.",
+    price: "$400",
+    term: "3-day delivery",
+    url: "https://www.upwork.com/services/product/development-it-a-security-review-of-your-ai-built-lovable-bolt-cursor-or-supabase-app-2133386471946276851",
+  },
+  {
+    kicker: "Fix and finish",
+    title: "Fix and finish your AI-built app",
+    text: "Bugs fixed, half-built features finished, and code you can keep building on.",
+    price: "$400",
+    term: "5-day delivery",
+    url: "https://www.upwork.com/services/product/development-it-your-ai-built-lovable-bolt-or-cursor-app-debugged-fixed-and-finished-2133388035107432060",
+  },
+  {
+    kicker: "Launch",
+    title: "Launch your Next.js and Supabase app",
+    text: "A production deploy with domain, SSL, backups and alerts set up properly.",
+    price: "$350",
+    term: "3-day delivery",
+    url: "https://www.upwork.com/services/product/development-it-your-next-js-and-supabase-app-deployed-to-production-and-ready-to-launch-2133391130024310298",
+  },
+  {
+    kicker: "Consultation",
+    title: "Talk it through on a call",
+    text: "A 30 or 60 minute video call on security, what to fix first or how to scale, with written notes after.",
+    price: "$40",
+    unit: "/ 30 min",
+    term: "Video call",
+    url: "https://www.upwork.com/services/consultation/development-it-kerlos-2035920761942672838",
+  },
+];
+
+function Packages() {
+  return (
+    <div id="packages" className="pkg">
+      <div className="g6 ruled pkg-head">
+        <div className="chapter-label chapter-label-side t-mono">
+          <span className="num">(—)</span>
+          <span>Fixed-price packages</span>
+          <span className="num">Booked on Upwork</span>
+        </div>
+        <Reveal className="pkg-intro">
+          <h3 className="cap-title">Prefer a fixed price?</h3>
+          <p className="t-support">
+            Four packages with a set scope, price and delivery time. Book one directly on Upwork, where payment is
+            protected for both of us.
+          </p>
+        </Reveal>
+      </div>
+
+      <div className="pkg-grid">
+        {PACKAGES.map((p, i) => (
+          <Reveal key={p.url} className="pkg-slot" delay={i * 0.06}>
+            <a href={p.url} target="_blank" rel="noopener noreferrer" className="pkg-card">
+              <span className="pkg-kicker t-mono">
+                {i === 0 && <span className="tag-dot" aria-hidden="true" />}
+                {p.kicker}
+              </span>
+              <span className="pkg-title">{p.title}</span>
+              <span className="pkg-text t-support">{p.text}</span>
+              <span className="pkg-meta">
+                <span className="pkg-price">
+                  <span className="pkg-from t-mono">From</span>
+                  {p.price}
+                  {p.unit && <span className="pkg-unit t-mono">{p.unit}</span>}
+                </span>
+                <span className="pkg-term t-mono">{p.term}</span>
+              </span>
+              <span className="pkg-cta t-mono">
+                View on Upwork <span aria-hidden="true">↗</span>
+              </span>
+            </a>
+          </Reveal>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export function Services() {
   return (
     <section className="chapter chapter-pad" id="services">
@@ -182,6 +274,8 @@ export function Services() {
             </Reveal>
           ))}
         </div>
+
+        <Packages />
       </div>
     </section>
   );

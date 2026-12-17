@@ -5,7 +5,7 @@ const PROOF = [
   { value: "100%", label: "Job success score", lead: true },
   { value: "5.0", label: "Average client rating" },
   { value: "5+", label: "Years in production" },
-  { value: "Top Rated Plus", label: "Upwork status", small: true },
+  { value: "Top Rated", label: "Upwork status", small: true },
 ];
 
 export function About() {
