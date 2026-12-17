@@ -29,7 +29,7 @@ const JS_FLAG = `document.documentElement.classList.add("js")`;
 export const metadata: Metadata = {
   title: "Kerlos G. — Senior Full-Stack Engineer · Next.js · SaaS · AI",
   description:
-    "I build fast, scalable web apps — from FinTech APIs to AI-integrated SaaS platforms. Top Rated Plus on Upwork · 100% Job Success · 5.0★",
+    "I build fast, scalable web apps — from FinTech APIs to AI-integrated SaaS platforms. Top Rated on Upwork · 100% Job Success · 5.0★",
 };
 
 export const viewport: Viewport = {

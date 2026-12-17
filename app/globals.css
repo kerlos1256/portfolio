@@ -1238,6 +1238,139 @@ main {
   }
 }
 
+/* Fixed-price packages: the Upwork listings, under the capability rows. */
+.pkg {
+  margin-top: 96px;
+  scroll-margin-top: calc(var(--nav-h) + 24px);
+}
+
+.pkg-head {
+  padding-top: 32px;
+  row-gap: 24px;
+}
+
+.pkg-intro {
+  grid-column: 3 / span 3;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-right: var(--gutter);
+}
+
+.pkg-intro .t-support {
+  max-width: 46ch;
+}
+
+.pkg-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  row-gap: 32px;
+  margin-top: 48px;
+}
+
+.pkg-slot {
+  display: flex;
+}
+
+/* Each card reads like a proof cell: a rule on the left, white type, mint only on hover. */
+.pkg-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 4px 20px 24px;
+  border-left: 1px solid var(--rule);
+  color: inherit;
+  text-decoration: none;
+  transition: background-color 0.3s var(--ease-out), border-color 0.3s var(--ease-out);
+}
+
+.pkg-card:hover {
+  background: var(--wash);
+  border-left-color: var(--signal);
+}
+
+.pkg-card:focus-visible {
+  outline: 1px solid var(--signal);
+  outline-offset: 2px;
+}
+
+.pkg-kicker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink);
+}
+
+.pkg-title {
+  font-size: clamp(20px, 1.6vw, 23px);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--strong);
+  text-wrap: balance;
+}
+
+.pkg-text {
+  flex: 1;
+  text-wrap: pretty;
+}
+
+.pkg-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
+}
+
+.pkg-price {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--strong);
+}
+
+.pkg-from,
+.pkg-unit,
+.pkg-term {
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+}
+
+.pkg-cta {
+  color: var(--strong);
+  transition: color 0.3s var(--ease-out);
+}
+
+.pkg-card:hover .pkg-cta {
+  color: var(--signal);
+}
+
+@media (max-width: 1023px) {
+  .pkg-intro {
+    grid-column: 1 / -1;
+  }
+  .pkg-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 639px) {
+  .pkg {
+    margin-top: 72px;
+  }
+  .pkg-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 /* ───────────────────────── Reviews ───────────────────────── */
 .quote-feature {
   padding-bottom: 72px;
