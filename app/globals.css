@@ -1238,7 +1238,7 @@ main {
   }
 }
 
-/* Fixed-price packages: the Upwork listings, under the capability rows. */
+/* Fixed-price packages: the four Upwork listings, under the capability rows. */
 .pkg {
   margin-top: 96px;
   scroll-margin-top: calc(var(--nav-h) + 24px);
